@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Price Predictor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #fff;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e9f7ef;
+            border-left: 5px solid #28a745;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .result-box h3 {
+            margin: 0;
+            color: #155724;
+        }
+        .price {
+            font-size: 24px;
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .error-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #fde8e8;
+            border-left: 5px solid #e53e3e;
+            border-radius: 4px;
+            color: #9b2c2c;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Shoe Offer Price Predictor</h2>
+    
+    <form action="/predict" method="POST">
+        
+        <div class="form-group">
+            <label for="brand">Brand Name:</label>
+            <select id="brand" name="brand" required>
+                <option value="" disabled {{ 'selected' if not selected_brand else '' }}>Select a brand...</option>
+                <option value="tresmode" {{ 'selected' if selected_brand == 'tresmode' else '' }}>Tresmode</option>
+                <option value="lavie" {{ 'selected' if selected_brand == 'lavie' else '' }}>Lavie</option>
+                <option value="fila" {{ 'selected' if selected_brand == 'fila' else '' }}>FILA</option>
+                <option value="crocs" {{ 'selected' if selected_brand == 'crocs' else '' }}>Crocs</option>
+                <option value="nike" {{ 'selected' if selected_brand == 'nike' else '' }}>Nike</option>
+                <option value="adidas" {{ 'selected' if selected_brand == 'adidas' else '' }}>Adidas</option>
+                <option value="puma" {{ 'selected' if selected_brand == 'puma' else '' }}>Puma</option>
+                <option value="reebok" {{ 'selected' if selected_brand == 'reebok' else '' }}>Reebok</option>
+                <option value="skechers" {{ 'selected' if selected_brand == 'skechers' else '' }}>Skechers</option>
+                <option value="clarks" {{ 'selected' if selected_brand == 'clarks' else '' }}>Clarks</option>
+                <option value="woodland" {{ 'selected' if selected_brand == 'woodland' else '' }}>Woodland</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="color">Color Category:</label>
+            <select id="color" name="color" required>
+                <option value="" disabled {{ 'selected' if not selected_color else '' }}>Select a color...</option>
+                <option value="black" {{ 'selected' if selected_color == 'black' else '' }}>Black</option>
+                <option value="gold" {{ 'selected' if selected_color == 'gold' else '' }}>Gold</option>
+                <option value="red" {{ 'selected' if selected_color == 'red' else '' }}>Red</option>
+                <option value="blue" {{ 'selected' if selected_color == 'blue' else '' }}>Blue</option>
+                <option value="white" {{ 'selected' if selected_color == 'white' else '' }}>White</option>
+                <option value="grey" {{ 'selected' if selected_color == 'grey' else '' }}>Grey</option>
+                <option value="silver" {{ 'selected' if selected_color == 'silver' else '' }}>Silver</option>
+                <option value="brown" {{ 'selected' if selected_color == 'brown' else '' }}>Brown</option>
+                <option value="tan" {{ 'selected' if selected_color == 'tan' else '' }}>Tan</option>
+                <option value="pink" {{ 'selected' if selected_color == 'pink' else '' }}>Pink</option>
+                <option value="green" {{ 'selected' if selected_color == 'green' else '' }}>Green</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="size">UK/US Shoe Size:</label>
+            <select id="size" name="size" required>
+                <option value="" disabled {{ 'selected' if not selected_size else '' }}>Select a size...</option>
+                <option value="3" {{ 'selected' if selected_size == '3' else '' }}>3</option>
+                <option value="4" {{ 'selected' if selected_size == '4' else '' }}>4</option>
+                <option value="4.5" {{ 'selected' if selected_size == '4.5' else '' }}>4.5</option>
+                <option value="5" {{ 'selected' if selected_size == '5' else '' }}>5</option>
+                <option value="5.5" {{ 'selected' if selected_size == '5.5' else '' }}>5.5</option>
+                <option value="6" {{ 'selected' if selected_size == '6' else '' }}>6</option>
+                <option value="6.5" {{ 'selected' if selected_size == '6.5' else '' }}>6.5</option>
+                <option value="7" {{ 'selected' if selected_size == '7' else '' }}>7</option>
+                <option value="7.5" {{ 'selected' if selected_size == '7.5' else '' }}>7.5</option>
+                <option value="8" {{ 'selected' if selected_size == '8' else '' }}>8</option>
+                <option value="8.5" {{ 'selected' if selected_size == '8.5' else '' }}>8.5</option>
+                <option value="9" {{ 'selected' if selected_size == '9' else '' }}>9</option>
+                <option value="9.5" {{ 'selected' if selected_size == '9.5' else '' }}>9.5</option>
+                <option value="10" {{ 'selected' if selected_size == '10' else '' }}>10</option>
+                <option value="10.5" {{ 'selected' if selected_size == '10.5' else '' }}>10.5</option>
+                <option value="11" {{ 'selected' if selected_size == '11' else '' }}>11</option>
+                <option value="12" {{ 'selected' if selected_size == '12' else '' }}>12</option>
+            </select>
+        </div>
+
+        <button type="submit">Predict Offer Price</button>
+    </form>
+
+    {% if error %}
+        <div class="error-box">
+            <strong>Pipeline Error:</strong> {{ error }}
+            <br><small>This means you picked a combination that wasn't included in your label encoder's initial fit training cycle.</small>
+        </div>
+    {% endif %}
+
+    {% if prediction is defined and prediction is not none %}
+        <div class="result-box">
+            <h3>Estimated Offer Price</h3>
+            <div class="price">₹{{ prediction }}</div>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
